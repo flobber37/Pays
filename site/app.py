@@ -1,0 +1,61 @@
+# Projet Flask
+# Lancer ce programme, puis ouvrir l'adresse http://127.0.0.1:5000 dans un navigateur.
+# Après une modification de ce fichier, relancer le programme : l'ancien serveur s'arrête tout seul.
+
+import io
+import os
+import sqlite3
+
+import matplotlib
+matplotlib.use("Agg")              # matplotlib dessine dans une image, sans ouvrir de fenêtre
+import matplotlib.pyplot as plt
+from flask import Flask, render_template, request, redirect, send_file
+
+app = Flask(__name__)
+
+# la base est cherchée dans le même dossier que ce programme
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pays.db")
+
+
+# Outils
+
+def lire(requete, parametres=()):
+    """Exécute une requête SELECT et renvoie la liste des lignes du résultat."""
+    connexion = sqlite3.connect(BASE)
+    curseur = connexion.cursor()
+    curseur.execute(requete, parametres)
+    lignes = curseur.fetchall()
+    connexion.close()
+    return lignes
+
+
+def modifier(requete, parametres=()):
+    """Exécute une requête INSERT, UPDATE ou DELETE et enregistre la modification."""
+    connexion = sqlite3.connect(BASE)
+    curseur = connexion.cursor()
+    curseur.execute(requete, parametres)
+    connexion.commit()
+    connexion.close()
+
+
+def envoyer_figure():
+    """Envoie au navigateur le graphique matplotlib en cours, sous forme d'image PNG."""
+    image = io.BytesIO()
+    plt.tight_layout()
+    plt.savefig(image, format="png")
+    plt.close()
+    image.seek(0)
+    return send_file(image, mimetype="image/png")
+
+
+# Pages du site
+
+@app.route("/")
+def accueil():
+    return render_template("accueil.html")
+
+
+if __name__ == "__main__":
+    # serveur.py lance le site, après avoir arrêté un ancien serveur resté ouvert
+    from serveur import lancer
+    lancer(app)
