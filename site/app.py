@@ -75,3 +75,7 @@ def pays():
     return render_template("pays.html", pays=pays, nombre=len(continents),
                            continents=continents, continent_choisi=continent_choisi)
 
+if __name__ == "__main__":
+    # serveur.py lance le site, après avoir arrêté un ancien serveur resté ouvert
+    from serveur import lancer
+    lancer(app)
