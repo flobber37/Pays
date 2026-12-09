@@ -1,2 +1,5 @@
-/* Feuille de style du site.
-   Elle est déjà reliée à toutes les pages par la ligne <link> de templates/base.html. */
+.selected {
+  fill: orange !important;
+  stroke: black;
+  stroke-width: 1;
+}  
