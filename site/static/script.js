@@ -1,3 +1,7 @@
+let selectedCountry = null;
+
+const countries = document.querySelectorAll("svg path[id]");
+
 countries.forEach(country => {
 
   country.addEventListener("click", () => {
@@ -6,6 +10,10 @@ countries.forEach(country => {
       selectedCountry.classList.remove("selected");
     }
 
-    // ajouter la sélection au nouveau
     country.classList.add("selected");
     selectedCountry = country;
+
+    const code = country.id;
+	
+    });
+});
