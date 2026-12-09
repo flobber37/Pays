@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h2>Liste des pays</h2>
+
+<form method="get" action="/pays">
+    <label for="type">Continent :</label>
+    <select name="continent" id="continent">
+        <option value="">Tous les continents</option>
+        {% for t in Continent %}
+        <option value="{{ t[0] }}" {% if t[0] == continent_choisi %}selected{% endif %}>{{ t[0] }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Afficher</button>
+</form>
+
+<p>{{ nombre }} Pays</p>
+
+<table>
+    <tr>
+	    <th><th>
+        <th>Drapeau</th>
+        <th>Superficie</th>
+        <th>Enclave?</th>
+		<th>Membre ONU?</th>
+    </tr>
+    {% for pokemon in pays %}
+    <tr>
+        <td>{{ pokemon[0] }}</td>
+        <td><a href="/pokemon/{{ pokemon[0] }}">{{ pokemon[1] }}</a></td>
+        <td>{{ pokemon[2] }}</td>
+        <td>{{ pokemon[3] }}</td>
+        <td>{{ pokemon[4] }}</td>
+		<td>{{ pokemon[5] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
