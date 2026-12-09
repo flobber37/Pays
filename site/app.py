@@ -54,8 +54,24 @@ def envoyer_figure():
 def accueil():
     return render_template("accueil.html")
 
+@app.route("/pays")
+def pays():
+    continent_choisi = request.args.get("continent", "")       # choix du menu déroulant, "" si aucun
+    if continent_choisi == "":
+        pays = lire("""
+            SELECT code, nom, drapeau, superficie, enclave, membre_onu
+            FROM Pays
+            ORDER BY nom;
+        """)
+    else:
+        pays = lire("""
+            SELECT Pays.code, Pays.nom, Pays.drapeau, Pays.superficie, Pays.enclave, Pays.membre_onu
+            FROM Pays
+            JOIN Continent ON Pays.id_continent = continent.id_continent
+            WHERE continent.nom = ?
+            ORDER BY Pokemon.code;
+        """, (type_choisi,))
+    continents = lire("SELECT code FROM pays;")
+    return render_template("pays.html", pays=pays, nombre=len(continents),
+                           continents=continents, continent_choisi=continent_choisi)
 
-if __name__ == "__main__":
-    # serveur.py lance le site, après avoir arrêté un ancien serveur resté ouvert
-    from serveur import lancer
-    lancer(app)
