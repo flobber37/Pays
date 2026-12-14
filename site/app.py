@@ -59,23 +59,44 @@ def pays():
     continent_choisi = request.args.get("continent", "")       # choix du menu déroulant, "" si aucun
     if continent_choisi == "":
         pays = lire("""
-            SELECT code, nom, drapeau, superficie, enclave, membre_onu
+            SELECT pays.code, pays.nom, pays.drapeau, pays.superficie, Continent.nom
             FROM Pays
-            ORDER BY nom;
+            JOIN Continent ON Pays.id_continent = continent.id_continent
+            ORDER BY Pays.nom;
         """)
     else:
         pays = lire("""
-            SELECT Pays.code, Pays.nom, Pays.drapeau, Pays.superficie, Pays.enclave, Pays.membre_onu
+            SELECT Pays.code, Pays.nom, Pays.drapeau, Pays.superficie, continent.nom
             FROM Pays
             JOIN Continent ON Pays.id_continent = continent.id_continent
             WHERE continent.nom = ?
-            ORDER BY Pokemon.code;
-        """, (type_choisi,))
+            ORDER BY Pays.nom;
+        """, (continent_choisi,))
     continents = lire("SELECT code FROM pays;")
     return render_template("pays.html", pays=pays, nombre=len(continents),
                            continents=continents, continent_choisi=continent_choisi)
+
+@app.route("/pays/<int:code>")
+def fiche(code):
+    lignes = lire("""
+        SELECT Pays.code, Pays.nom, Pays.drapeau, Pays.superficie, Pays.enclave, pays.membre_onu.
+        FROM pays
+        WHERE Pays.code = ?;
+    """, (code,))
+    if len(lignes) == 0:
+        return "Aucun pays ne porte ce code.", 404
+    continent = lire("""
+        SELECT Continent.nom
+        FROM continent
+        JOIN pays ON pays.id_continent = continent.id_continent
+        WHERE pays.code = ?;
+    """, (code,))
+    types_texte = ", ".join([t[0] for t in continent])
+    return render_template("pokemon.html", pokemon=lignes[0], types_texte=types_texte)
 
 if __name__ == "__main__":
     # serveur.py lance le site, après avoir arrêté un ancien serveur resté ouvert
     from serveur import lancer
     lancer(app)
+
+
