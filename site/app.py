@@ -72,14 +72,14 @@ def pays():
             WHERE continent.nom = ?
             ORDER BY Pays.nom;
         """, (continent_choisi,))
-    continents = lire("SELECT code FROM pays;")
-    return render_template("pays.html", pays=pays, nombre=len(continents),
-                           continents=continents, continent_choisi=continent_choisi)
+    pays1 = lire("SELECT * FROM pays;")
+    return render_template("pays.html", pays=pays, nombre=len(pays),
+                           pays1=pays1, continent_choisi=continent_choisi)
 
-@app.route("/pays/<int:code>")
+@app.route("/pays/<code>")
 def fiche(code):
     lignes = lire("""
-        SELECT Pays.code, Pays.nom, Pays.drapeau, Pays.superficie, Pays.enclave, pays.membre_onu.
+        SELECT Pays.code, Pays.nom, Pays.drapeau, Pays.superficie, Pays.enclave, pays.membre_onu
         FROM pays
         WHERE Pays.code = ?;
     """, (code,))
@@ -91,8 +91,8 @@ def fiche(code):
         JOIN pays ON pays.id_continent = continent.id_continent
         WHERE pays.code = ?;
     """, (code,))
-    types_texte = ", ".join([t[0] for t in continent])
-    return render_template("pokemon.html", pokemon=lignes[0], types_texte=types_texte)
+    cont = ", ".join([t[0] for t in continent])
+    return render_template("paysinfo.html", pays=lignes[0], cont=cont)
 
 if __name__ == "__main__":
     # serveur.py lance le site, après avoir arrêté un ancien serveur resté ouvert
