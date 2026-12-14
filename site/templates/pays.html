@@ -26,13 +26,13 @@
         <th>Superficie</th>
         <th>Continent</th>
     </tr>
-    {% for pokemon in pays %}
+    {% for pays1 in pays %}
     <tr>
-        <td>{{ pokemon[0] }}</td>
-        <td><a href="/pokemon/{{ pokemon[0] }}">{{ pokemon[1] }}</a></td>
-        <td>{{ pokemon[2] }}</td>
-        <td>{{ pokemon[3] }}</td>
-        <td>{{ pokemon[4] }}</td>
+        <td>{{ pays1[0] }}</td>
+        <td><a href="/pays/{{ pays1[0] }}">{{ pays1[1] }}</a></td>
+        <td>{{ pays1[2] }}</td>
+        <td>{{ pays1[3] }}</td>
+        <td>{{ pays1[4] }}</td>
     </tr>
     {% endfor %}
 </table>
