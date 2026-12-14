@@ -6,9 +6,13 @@
     <label for="type">Continent :</label>
     <select name="continent" id="continent">
         <option value="">Tous les continents</option>
-        {% for t in Continent %}
-        <option value="{{ t[0] }}" {% if t[0] == continent_choisi %}selected{% endif %}>{{ t[0] }}</option>
-        {% endfor %}
+        <option value="Asie">Asie</option>
+		<option value="Afrique">Afrique</option>
+		<option value="Amérique du Nord">Amérique du Nord</option>
+		<option value="Amérique du Sud">Amérique du Sud</option>
+		<option value="Antarctique">Antarctique</option>
+		<option value="Asie">Asie</option>
+		<option value="Océanie">Océanie</option>
     </select>
     <button type="submit">Afficher</button>
 </form>
