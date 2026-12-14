@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h2>{{ pays[1] }}</h2>
+<ul>
+    <li>Numéro : {{ pays[0] }}</li>
+    <li>Type : {{ types_texte }}</li>
+    <li>{{ pays[4] }}{{ pays[5] }}</li>
+    <li>Drapeau : {{ pays[2] }} m</li>
+    <li>Poids : {{ pays[3] }} kg</li>
+</ul>
+<p><a href="/pays">Retour aux Pays</a></p>
+{% endblock %}
