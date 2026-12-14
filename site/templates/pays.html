@@ -24,8 +24,7 @@
 	    <th><th>
         <th>Drapeau</th>
         <th>Superficie</th>
-        <th>Enclave?</th>
-		<th>Membre ONU?</th>
+        <th>Continent</th>
     </tr>
     {% for pokemon in pays %}
     <tr>
@@ -34,7 +33,6 @@
         <td>{{ pokemon[2] }}</td>
         <td>{{ pokemon[3] }}</td>
         <td>{{ pokemon[4] }}</td>
-		<td>{{ pokemon[5] }}</td>
     </tr>
     {% endfor %}
 </table>
