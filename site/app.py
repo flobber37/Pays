@@ -85,6 +85,18 @@ def fiche(code):
     """, (code,))
     if len(lignes) == 0:
         return "Aucun pays ne porte ce code.", 404
+    fronts = lire("""
+        SELECT Pays.nom
+        FROM pays
+        JOIN Frontiere ON frontiere.code_pays = pays.code
+        WHERE Frontiere.code_voisin = ?;
+    """, (code,))
+    pays_Langues = lire("""
+        SELECT Langue.nom
+        FROM Langue
+        JOIN pays_Langue ON Langue.code = pays_Langue.code_Langue
+        WHERE pays_Langue.code_pays = ?;
+    """, (code,))
     continent = lire("""
         SELECT Continent.nom
         FROM continent
@@ -92,7 +104,9 @@ def fiche(code):
         WHERE pays.code = ?;
     """, (code,))
     cont = ", ".join([t[0] for t in continent])
-    return render_template("paysinfo.html", pays=lignes[0], cont=cont)
+    return render_template("paysinfo.html", pays=lignes[0],fronts1=fronts,pays_langue=pays_Langues[0], cont=cont)
+
+
 
 if __name__ == "__main__":
     # serveur.py lance le site, après avoir arrêté un ancien serveur resté ouvert
