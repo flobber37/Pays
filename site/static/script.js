@@ -3,17 +3,39 @@ let selectedCountry = null;
 const countries = document.querySelectorAll("svg path[id]");
 
 countries.forEach(country => {
+	const code = country.id;
+	country.addEventListener("click", () => {
+		if (code === selectedCountry) {
+		
+		   window.location.href = `/pays/${code}`;
+		   return;
+		}
+		
 
-  country.addEventListener("click", () => {
+		if (selectedCountry) {
 
-    if (selectedCountry) {
-      selectedCountry.classList.remove("selected");
-    }
+			const oldParts = document.querySelectorAll(
+				`svg path[id="${selectedCountry}"]`
+			);
 
-    country.classList.add("selected");
-    selectedCountry = country;
+			oldParts.forEach(part => {
+				part.classList.remove("selected");
+			});
 
-    const code = country.id;
+		}
+
+
+		const parts = document.querySelectorAll(
+			`svg path[id="${code}"]`
+		);
+
+
+		parts.forEach(part => {
+			part.classList.add("selected");
+		});
+
+
+		selectedCountry = code;
+	});    
 	
-    });
 });
