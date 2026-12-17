@@ -85,12 +85,17 @@ def fiche(code):
     """, (code,))
     if len(lignes) == 0:
         return "Aucun pays ne porte ce code.", 404
+    code1=str(code)
     fronts = lire("""
         SELECT Pays.nom
         FROM pays
         JOIN Frontiere ON frontiere.code_pays = pays.code
         WHERE Frontiere.code_voisin = ?;
-    """, (code,))
+    """, (code1,))
+    front_pays=[]
+    for i in fronts:
+        front_pays.append(i[0])
+        
     pays_Langues = lire("""
         SELECT Langue.nom
         FROM Langue
@@ -104,7 +109,7 @@ def fiche(code):
         WHERE pays.code = ?;
     """, (code,))
     cont = ", ".join([t[0] for t in continent])
-    return render_template("paysinfo.html", pays=lignes[0],fronts1=fronts,pays_langue=pays_Langues[0], cont=cont)
+    return render_template("paysinfo.html", pays=lignes[0],fronts1=front_pays,pays_langue=pays_Langues, cont=cont)
 
 
 
